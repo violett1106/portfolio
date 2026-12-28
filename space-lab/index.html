@@ -1,0 +1,51 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Violet Space Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#20211e;font:16px Arial,"Apple SD Gothic Neo",sans-serif;display:flex;flex-direction:column;height:100dvh}header,footer,nav,section,aside,button{display:flex;align-items:center}header,footer{justify-content:space-between;padding:0 3.4vw}header{height:74px;flex:none}strong{font-size:25px;letter-spacing:-1.5px}header span{font-size:17px;letter-spacing:-.55px;border-left:1px solid #ddd;margin-left:21px;padding-left:21px}button{border:0;background:none;font:inherit;font-size:14px;cursor:pointer;color:inherit;justify-content:center;gap:8px;padding:0;white-space:nowrap}button:hover{opacity:.72}button img{width:19px}nav{gap:32px;height:100%}nav button{height:100%;color:#777;border-bottom:2px solid transparent}nav .on{color:#A98ADE;border-color:currentColor;font-weight:700;opacity:1}
+main{position:relative;min-height:0;flex:1;overflow:hidden;display:grid;place-items:center;background:#f4f4f2;touch-action:none}#frame{position:relative;overflow:hidden}#photo{width:100%;height:100%;display:block;transform-origin:center;cursor:zoom-in;user-select:none;-webkit-user-drag:none;transition:transform .42s ease}#point{position:absolute;background:#fffc;border:1px solid white;box-shadow:0 1px 10px #0002;border-radius:100%;width:30px;height:30px;transform:translate(-50%,-50%)}#point img{width:16px}aside{position:absolute;bottom:20px;right:3.4vw;gap:2px;background:#fffffff0;border-radius:30px;padding:3px;box-shadow:0 2px 10px #0001}aside button,header>button{width:40px;height:40px}footer{padding-block:19px;gap:15px}h1{font:normal clamp(26px,2.6vw,44px) Georgia,serif;letter-spacing:-.045em;margin:0 0 6px}#detail{font-size:14px;color:#585953}#thumbs{gap:12px}#thumbs img{width:clamp(68px,7vw,110px);height:62px;object-fit:cover;border-radius:4px}#thumbs .on img{outline:1.5px solid black;outline-offset:3px}#thumbs button:not(.on){opacity:.68}#thumbs button:hover{opacity:1}#turn{gap:14px;font-size:14px}#turn button{width:38px;height:38px;border:1px solid #ddd;border-radius:50%}[hidden]{display:none!important}.large header,.large footer{display:none}.large main{background:#191919}.large aside{opacity:.88}
+@media(max-width:800px){header{height:96px;flex-wrap:wrap;padding:0 5%}strong{font-size:21px}header span{font-size:15px;margin-left:14px;padding-left:14px}nav{order:3;width:100%;justify-content:space-between;height:42px;gap:5px}nav button{font-size:13px}footer{display:grid;grid-template-columns:1fr auto;padding:18px 5% max(18px,env(safe-area-inset-bottom));gap:18px}#thumbs{grid-row:2;grid-column:1/-1;gap:9px}#thumbs button{flex:1}#thumbs img{width:100%;height:52px}#turn{gap:6px;font-size:12px}#turn button{width:32px;height:32px}aside{right:5%;bottom:13px}aside button{width:36px;height:36px}#detail{font-size:13px}}
+@media(max-height:550px){header{height:48px;flex-wrap:nowrap}nav{order:0;width:auto;gap:13px}footer{display:flex;padding:9px 3%}#thumbs img{width:50px;height:36px}h1{font-size:21px}header span{display:none}}
+#thumbs{position:relative;overflow-x:auto;min-width:0;padding:5px;scrollbar-width:none}#turn,footer>div,#thumbs button{flex:none}nav{justify-content:center;gap:36px}footer{grid-template-columns:minmax(0,1fr) auto}h1{font-family:inherit;font-size:24px}@media(max-width:800px){#thumbs img{width:68px}h1{font-size:20px}#detail{font-size:12px}}@media(max-width:370px){#detail{white-space:normal;text-align:left}#turn{gap:3px}}
+#tone{position:absolute;right:clamp(10px,1.6vw,24px);bottom:clamp(10px,1.6vw,24px);font-size:clamp(12px,1.1vw,14px);letter-spacing:-.025em;color:#262620;background:rgba(255,255,255,.88);border-radius:3px;padding:5px 9px;line-height:1.4;white-space:nowrap;pointer-events:none;user-select:none}
+main:has(#tone:not([hidden])) aside{top:clamp(10px,2vw,20px);bottom:auto}
+@media(max-height:550px){nav{gap:14px}#thumbs img{width:50px;height:36px}}
+
+footer{display:flex;justify-content:center;gap:clamp(6px,1.5vw,24px)}
+footer>button{width:40px;height:40px;border:1px solid #ddd;border-radius:50%;flex:none}
+#thumbs{flex:0 1 auto;min-width:0}
+@media(max-width:800px){footer{padding:12px 2% max(12px,env(safe-area-inset-bottom))}header strong{font-size:18px;letter-spacing:-.8px}}
+@media(max-height:550px){header strong{font-size:16px}footer{padding-block:6px}}
+
+@media(max-width:800px){nav{gap:clamp(8px,4vw,28px)}nav button{letter-spacing:-.03em;min-width:32px}}
+@media(max-width:560px){header{flex-wrap:wrap;height:94px}nav{order:3;width:100%;height:42px;gap:clamp(6px,3vw,16px)}nav button{font-size:clamp(12px,3.55vw,14px)}}
+@media(min-width:561px) and (max-height:550px){nav{width:auto;gap:12px}}
+</style>
+<header><section><strong><span style="all:unset;color:#A98ADE">Violet</span> Space Lab</strong></section><nav></nav><button id="expand" aria-label="크게 보기"><img src="expand.svg"></button></header>
+<main><div id="frame"><img id="photo" draggable="false"><button id="point"><img src="plus.svg"></button><span id="tone" hidden></span></div><aside><button id="out" aria-label="축소"><img src="minus.svg"></button><button id="fit" aria-label="사진 전체 보기" title="사진 전체 보기"><img src="scan.svg"></button><button id="in" aria-label="확대"><img src="plus.svg"></button><button hidden id="exit" aria-label="닫기"><img src="x.svg"></button></aside></main>
+<footer><button id="prev" aria-label="이전 사진"><img src="chevron-left.svg"></button><section id="thumbs" aria-label="사진 목록"></section><button id="next" aria-label="다음 사진"><img src="chevron-right.svg"></button></footer>
+<script>
+const $=s=>document.querySelector(s),frame=$('#frame'),photo=$('#photo'),pin=$('#point'),main=$('main'),themes=['베이직 스튜디오','컨템퍼러리 스튜디오','집'],scenes=[[0,"격자창","붙박이장",0.69,0.6],[0,"자연광","라운드 선반",0.74,0.6],[0,"우드 플로어","오픈 선반",0.75,0.7],[1,"라이프스타일","오픈 키친",0.53,0.48],[1,"라이프스타일","창가의 주방",0.49,0.49],[1,"라이프스타일","스테인리스 선반",0.59,0.26],[1,"라이프스타일","플라워 스타일링",0.8,0.4],[1,"라이프스타일","다이닝 테이블",0.5,0.58],[1,"블루 포인트","스테인리스 상판",0.72,0.45],[1,"블루 포인트","화이트 브릭 주방",0.75,0.53],[1,"스톤 키친","테이블형 아일랜드",0.46,0.69],[1,"스톤 키친","스톤 아일랜드",0.63,0.68],[2,"침실","선반형 붙박이장",0.73,0.57],[2,"침실","화장대 일체형 붙박이장",0.21,0.51],[2,"침실","독립 옷장 측면",0.4,0.57],[2,"침실","독립 옷장 정면",0.59,0.62],[2,"거실","벽면 수납장",0.7,0.53],[2,"다이닝","사이드보드",0.55,0.68],[2,"주방","아일랜드 쿡탑",0.68,0.65],[2,"주방","아일랜드 싱크대",0.36,0.6],[2,"주방","벽면 싱크대",0.54,0.56]]
+const fileOrder=[0,1,2,19,20,18,17,16,12,15,13,14,3,4,6,5,7,8,9,10,11]
+let n=0,z=1,x=0,y=0,w,h,d=null
+function draw(){if(h){let fh=Math.min(main.clientHeight,h*z);frame.style.height=fh+'px';photo.style.position='absolute';photo.style.top=(fh-h)/2+'px'}let mx=w*(z-1)/2,my=(h*z-Math.min(main.clientHeight,h*z))/2;x=Math.max(-mx,Math.min(mx,x));y=Math.max(-my,Math.min(my,y));photo.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';photo.style.cursor=z>1?'grab':'zoom-in';pin.hidden=z>1;$('#out').disabled=z===1;$('#in').disabled=z>=4}
+function size(){if(!photo.naturalWidth)return;let ratio=photo.naturalWidth/photo.naturalHeight;w=Math.min(main.clientWidth,main.clientHeight*ratio);h=w/ratio;frame.style.width=w+'px';frame.style.height=Math.min(main.clientHeight,h*z)+'px';photo.style.height=h+'px';draw()}
+function focusAt(k,u=.5,v=.5){z=Math.max(1,Math.min(k,4));x=(.5-u)*w*z;y=(.5-v)*h*z;draw()}
+function zoom(k){focusAt(k,.5-x/w/z,.5-y/h/z)}
+const groups=themes.map((_,t)=>scenes.flatMap(([group],i)=>group===t?[i]:[]))
+function step(delta){const group=groups[scenes[n][0]];show(group[(group.indexOf(n)+delta+group.length)%group.length])}
+function show(i){photo.style.transition='none';n=(i+scenes.length)%scenes.length;let [t,label,part,u,v]=scenes[n];z=1;x=y=0;photo.alt=label;photo.src='photo'+fileOrder[n]+'.webp';pin.style.left=u*100+'%';pin.style.top=v*100+'%';pin.title=part+' 확대';pin.setAttribute('aria-label',pin.title);
+const tone=$('#tone');
+tone.hidden=t===2;
+tone.textContent=t===2?'':(t===0?'베이직 스튜디오 · 뉴트럴 톤':'컨템퍼러리 스튜디오')+(label==='라이프스타일'?' + 모델컷':'');
+for(let [el,a] of [['nav',t],['#thumbs',n]])[...$(el).children].forEach((b,j)=>{if(el==="#thumbs")b.hidden=scenes[j][0]!==t;b.classList.toggle('on',a===j);b.setAttribute('aria-pressed',a===j)});let active=$("#thumbs .on");active.parentElement.scrollLeft=active.offsetLeft-(active.parentElement.clientWidth-active.clientWidth)/2;draw()}
+themes.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>show(groups[i][0]);$('nav').append(b)})
+scenes.forEach((a,i)=>{let b=document.createElement('button');b.innerHTML='<img src="photo'+fileOrder[i]+'.webp" alt="'+a[1]+'">';b.querySelector('img').alt=a[1]+' · '+a[2];b.onclick=()=>show(i);$('#thumbs').append(b)})
+photo.onload=()=>{size();requestAnimationFrame(()=>photo.style.transition='')};new ResizeObserver(size).observe(main);show(0)
+pin.onclick=()=>z>1?focusAt(1):focusAt(2.45,scenes[n][3],scenes[n][4])
+$('#in').onclick=()=>zoom(z*1.4);$('#out').onclick=()=>zoom(z/1.4);$('#fit').onclick=()=>focusAt(1);$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
+$('#exit').onclick=$('#expand').onclick=()=>{$('#exit').hidden=!document.body.classList.toggle('large');focusAt(1)}
+photo.onpointerdown=e=>{d=[e.clientX,e.clientY,x,y];photo.setPointerCapture(e.pointerId);photo.style.transition='none'}
+photo.onpointermove=e=>{if(!d||z===1)return;x=d[2]+e.clientX-d[0];y=d[3]+e.clientY-d[1];draw()}
+photo.onpointerup=e=>{if(!d)return;photo.style.transition='';let dx=e.clientX-d[0],dy=e.clientY-d[1];d=null;if(Math.hypot(dx,dy)<7){let r=frame.getBoundingClientRect();z>1?focusAt(1):focusAt(2,(e.clientX-r.left)/w,(e.clientY-r.top)/h)}else if(z===1&&Math.abs(dx)>36)step(-Math.sign(dx))}
+photo.onpointercancel=()=>{d=null;photo.style.transition=''}
+onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);if(e.key==='Escape'){if(z>1)focusAt(1);else if(!$('#exit').hidden)$('#exit').click()}}
+</script></html>
